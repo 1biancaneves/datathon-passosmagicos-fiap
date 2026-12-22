@@ -35,12 +35,13 @@ Resultado no teste (alunos de 2024):
 
 Priorizei o recall de propósito. Num programa preventivo, deixar de acompanhar um aluno que precisava é bem pior do que acompanhar alguém que não precisava. O custo disso é que metade dos alertas são falsos. E a AUC de 0,58 mostra que, com essas variáveis, o modelo ainda separa pouco os dois grupos. É o ponto que eu mais quero melhorar.
 
+Esses são os números da versão entregue, salvos no `metrics.pkl`. Para reproduzir exatamente esse resultado, o XGBoost está fixado na versão 3.1.3 no `requirements.txt`: nas versões mais novas, o treino para em outra iteração e o recall muda um pouco.
+
 O `shap_summary.png` mostra quais indicadores pesam mais em cada previsão.
 
 ## Próximos passos
 
 - Hoje o early stopping do XGBoost usa 2024 para validar, que é o mesmo ano do teste. O certo é separar um pedaço de 2023 para isso e deixar 2024 só para o teste final.
-- As versões das bibliotecas não estão fixadas, então treinando de novo hoje o resultado muda um pouco (recall de 97,4%). Vou fixar as versões no `requirements.txt`.
 - Testar novas variáveis, como a evolução de cada indicador entre os anos, para melhorar a precisão.
 
 ## Como rodar
